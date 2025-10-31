@@ -2,6 +2,7 @@
 <html>
   <head>
     <title><%= content_for(:title) || "Message Me" %></title>
+    <%= favicon_link_tag "favicon.ico" %>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Message Me">
@@ -11,19 +12,29 @@
 
     <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <!-- Semantic UI and jQuery -->
+    <%= stylesheet_link_tag "https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css" %>
+    <%= javascript_include_tag "https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js" %>
+    <%= javascript_include_tag "https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.js" %>
+
+    <!-- Rails application scripts -->
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
-    <%= yield %>
+    <div class="ui small inverted menu">
+      <div class="ui container">
+        <%= render 'layouts/nav' %>
+      </div>
+    </div>
+
+    <div class="ui container">
+      <%= yield %>
+    </div>
   </body>
 </html>
